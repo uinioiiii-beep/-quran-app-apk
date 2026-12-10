@@ -1,22 +1,88 @@
-# تصميم تطبيق الورد القرآني — entire project
+name: Build APK
 
-This project’s pages, files, and uploads as this browser tab had them at export.
-Anything left out is listed below.
+on:
+  workflow_dispatch:
 
-## Contents
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-- `Done.dc.html`
-- `Lock.dc.html`
-- `Main.dc.html`
-- `Setup.dc.html`
-- `canvas.json` — the canvas: its pages, where each artboard sits, its notes and shapes
-- `_runtime/` — what runs the pages in a browser; not part of the design
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-## Viewing
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
-To view a page, start a local web server in this folder (for example `python3 -I -m http.server`), then open an artboard’s `.dc.html` file through it. Opening the file directly may not work, because some browsers block its scripts.
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
 
-## Left out of this export
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-The export never includes hidden files (files whose names start with a dot) or
-files the editor keeps for its own use.
+      - name: Prepare web assets
+        run: |
+          mkdir -p www
+          cp -r *.html *.js *.json www/ 2>/dev/null || true
+          if [ -d "Designing the Quranic Rose application" ]; then
+            cp -r "Designing the Quranic Rose application" www/
+          fi
+          if [ ! -f "www/index.html" ]; then
+            if [ -f "www/Main.dc.html" ]; then
+              cp www/Main.dc.html www/index.html
+            else
+              cat << 'EOF' > www/index.html
+          <!doctype html>
+          <html lang="ar" dir="rtl">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <title>تطبيق الورد القرآني</title>
+            <style>
+              body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #0f172a; color: #f8fafc; line-height: 1.7; }
+              .card { max-width: 640px; margin: 24px auto; background: #1e293b; border-radius: 14px; padding: 20px; }
+              a { display: block; margin: 10px 0; padding: 12px 16px; background: #0ea5e9; color: #fff; text-decoration: none; border-radius: 10px; font-weight: bold; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <h2>الورد القرآني — شاشات التصميم</h2>
+              <p>اختر الشاشة التي تريد معاينتها داخل التطبيق:</p>
+              <a href="./Main.dc.html">الشاشة الرئيسية (Main.dc.html)</a>
+              <a href="./Setup.dc.html">شاشة الإعداد (Setup.dc.html)</a>
+              <a href="./Lock.dc.html">شاشة القفل (Lock.dc.html)</a>
+              <a href="./Done.dc.html">شاشة الإتمام (Done.dc.html)</a>
+            </div>
+          </body>
+          </html>
+          EOF
+            fi
+          fi
+
+      - name: Initialize Capacitor Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Al-Wird Al-Qurani" "com.quran.wirdapp" --web-dir www
+          npx cap add android
+
+      - name: Sync web assets to Android
+        run: |
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: quran-wird-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
