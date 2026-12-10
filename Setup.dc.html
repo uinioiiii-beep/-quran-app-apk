@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعداد الورد</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=IBM+Plex+Sans+Arabic:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="width:390px;height:844px;box-sizing:border-box;padding:56px 24px 32px;background:#0b2a2e;color:#eaf2f0;font-family:'IBM Plex Sans Arabic',sans-serif;display:flex;flex-direction:column;gap:20px">
+<div style="text-align:right"><h1 style="margin:0;font-family:Amiri,serif;font-size:36px;line-height:1.3;color:#e0b04a">وردك اليومي</h1><p style="margin:6px 0 0;font-size:15px;line-height:1.6;color:#9db8b5">حدّد وقت الورد ومقداره، وسيقفل التطبيق الجوال حتى تنتهي.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<button style="display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 16px;border:1px solid #2a5a59;border-radius:12px;background:#12383c;color:#eaf2f0;font-size:16px;width:100%"><span>وقت الورد</span><span style="color:#e0b04a;font-weight:600">٥:٣٠ ص</span></button>
+<button style="display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 16px;border:1px solid #2a5a59;border-radius:12px;background:#12383c;color:#eaf2f0;font-size:16px;width:100%"><span>مقدار الورد</span><span style="color:#e0b04a;font-weight:600">٤ صفحات</span></button>
+<div><div style="font-size:15px;color:#9db8b5;margin-bottom:8px">أيام الورد</div><div style="display:flex;gap:5px"><button aria-pressed="true" style="width:44px;height:44px;border:0;border-radius:10px;background:#e0b04a;color:#0b2a2e;font-size:16px;font-weight:600">س</button><button aria-pressed="true" style="width:44px;height:44px;border:0;border-radius:10px;background:#e0b04a;color:#0b2a2e;font-size:16px;font-weight:600">ح</button><button aria-pressed="true" style="width:44px;height:44px;border:0;border-radius:10px;background:#e0b04a;color:#0b2a2e;font-size:16px;font-weight:600">ن</button><button aria-pressed="true" style="width:44px;height:44px;border:0;border-radius:10px;background:#e0b04a;color:#0b2a2e;font-size:16px;font-weight:600">ث</button><button aria-pressed="true" style="width:44px;height:44px;border:0;border-radius:10px;background:#e0b04a;color:#0b2a2e;font-size:16px;font-weight:600">ر</button><button aria-pressed="true" style="width:44px;height:44px;border:0;border-radius:10px;background:#e0b04a;color:#0b2a2e;font-size:16px;font-weight:600">خ</button><button aria-pressed="true" style="width:44px;height:44px;border:0;border-radius:10px;background:#e0b04a;color:#0b2a2e;font-size:16px;font-weight:600">ج</button></div></div>
+<button role="switch" aria-checked="true" style="display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 16px;border:1px solid #2a5a59;border-radius:12px;background:#12383c;color:#eaf2f0;font-size:16px;width:100%;text-align:right"><span>قفل الجوال أثناء الورد</span><span style="position:relative;width:44px;height:26px;border-radius:13px;background:#e0b04a;flex:none"><span style="position:absolute;top:3px;inset-inline-end:3px;width:20px;height:20px;border-radius:10px;background:#0b2a2e"></span></span></button>
+<button role="switch" aria-checked="true" style="display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 16px;border:1px solid #2a5a59;border-radius:12px;background:#12383c;color:#eaf2f0;font-size:16px;width:100%;text-align:right"><span>خروج اضطراري بعد انتظار ٣٠ ثانية</span><span style="position:relative;width:44px;height:26px;border-radius:13px;background:#e0b04a;flex:none"><span style="position:absolute;top:3px;inset-inline-end:3px;width:20px;height:20px;border-radius:10px;background:#0b2a2e"></span></span></button>
+</div>
+<button style="margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:56px;border:0;border-radius:14px;background:#e0b04a;color:#0b2a2e;font-size:18px;font-weight:600;width:100%">حفظ الورد</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
